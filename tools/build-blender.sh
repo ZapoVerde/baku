@@ -189,5 +189,10 @@ if [ "${PLATFORM_LIBS}" = "linux_x64" ]; then
         "${INSTALL_DIR}/5.3/scripts/addons_core/cycles/lib/"
 fi
 
+# VRM format add-on (local patch): installed as a stock add-on with a startup enable script so
+# import_scene.vrm / export_scene.vrm pass Baku's operator policy and preserve the VRM extension
+# and MToon materials that the bundled glTF add-on drops. See PATCHES.md.
+"${REPO_ROOT}/tools/fetch-vrm-addon.sh" "${INSTALL_DIR}"
+
 echo "Installed ${LIB_FILE} -> ${INSTALL_DIR}/${LIB_FILE}"
 ls -lh "${INSTALL_DIR}/${LIB_FILE}" "${INSTALL_DIR}/include/ba_shim.h"
